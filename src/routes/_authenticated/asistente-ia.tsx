@@ -7,7 +7,10 @@ import { primerNombre } from "@/lib/ia/personalizacion";
 
 export const Route = createFileRoute("/_authenticated/asistente-ia")({
   head: () => ({ meta: [{ title: "TecnoStock IA — Chat de inventario" },
-    { name: "description", content: "Consulta inventario, movimientos y órdenes de compra en lenguaje natural." }] }),
+    { name: "description", content: "Consulta inventario, movimientos y órdenes de compra en lenguaje natural." },
+    { property: "og:title", content: "TecnoStock IA — Chat de inventario" },
+    { property: "og:description", content: "Consulta inventario, movimientos y órdenes de compra en lenguaje natural." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AsistenteIA,
 });
 type Mensaje = { role: "user" | "model"; text: string };

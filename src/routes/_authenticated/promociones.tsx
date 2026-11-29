@@ -11,7 +11,13 @@ import { precioPresentado } from "@/lib/precios-venta";
 import { pesos } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/promociones")({
-  head: () => ({ meta: [{ title: "Promociones — TecnoStock" }] }),
+  head: () => ({ meta: [
+    { title: "Promociones — TecnoStock" },
+    { name: "description", content: "Gestión de promociones y precios de venta para productos de TecnoStock." },
+    { property: "og:title", content: "Promociones — TecnoStock" },
+    { property: "og:description", content: "Gestión de promociones y precios de venta para productos de TecnoStock." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Promociones,
 });
 

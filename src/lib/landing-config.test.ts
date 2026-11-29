@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { COSTOS_ACADEMICOS, PLANES_ACADEMICOS, enlaceWhatsApp } from "./landing-config";
+
+describe("propuesta comercial académica de la landing", () => {
+  const basico = PLANES_ACADEMICOS.find((p) => p.id === "basico");
+  const pro = PLANES_ACADEMICOS.find((p) => p.id === "pro");
+  it("Básico cuesta 89.000 COP mensuales", () => expect(basico?.mensualidad).toBe(89000));
+  it("Básico contempla hasta 3 usuarios", () => expect(basico?.usuarios).toBe(3));
+  it("Básico contempla 1.000 movimientos al mes", () => expect(basico?.movimientosMensuales).toBe(1000));
+  it("Pro cuesta 129.000 COP mensuales", () => expect(pro?.mensualidad).toBe(129000));
+  it("Pro contempla hasta 5 usuarios", () => expect(pro?.usuarios).toBe(5));
+  it("Pro contempla 100 consultas IA al mes", () => expect(pro?.consultasIaMensuales).toBe(100));
+  it("Pro contempla 1.000 movimientos al mes", () => expect(pro?.movimientosMensuales).toBe(1000));
+  it("la implementación cuesta 200.000 COP una vez", () => expect(COSTOS_ACADEMICOS.implementacion).toBe(200000));
+  it("cada bloque adicional cuesta 15.000 COP", () => expect(COSTOS_ACADEMICOS.bloqueAdicional).toBe(15000));
+  it("cada bloque cubre hasta 500 movimientos", () => expect(COSTOS_ACADEMICOS.movimientosPorBloque).toBe(500));
+});
+
+describe("contacto de demostración", () => {
+  it("abre el número comercial colombiano con el mensaje solicitado", () => {
+    const url = new URL(enlaceWhatsApp("+57 3177984582") ?? "https://invalid.example");
+    expect(url.origin).toBe("https://wa.me");
+    expect(url.pathname).toBe("/573177984582");
+    expect(url.searchParams.get("text")).toBe("Hola, vi la página de TecnoStock y me gustaría solicitar una demostración para conocer cómo funciona el sistema de inventario para mi negocio.");
+  });
+  it("no inventa un contacto si falta el número", () => expect(enlaceWhatsApp("")).toBeNull());
+  it("no utiliza un número colombiano incompleto", () => expect(enlaceWhatsApp("57317")).toBeNull());
+});

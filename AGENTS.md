@@ -22,4 +22,4 @@
 - Inventory AI verifies the existing Auth session and database role, reads with the caller's RLS, and reserves durable usage through a reviewed manual RPC before calling the provider; missing quota installation fails closed.
 - AI selects product references and explanation lenses through a strict schema; deterministic templates own all displayed facts and quantities to prevent model-invented inventory values.
 - AI calls use server-only OpenAI Responses through Lovable AI Gateway, with explicit cancellation and no automatic retry; no provider call runs on page load.
-- The public landing lives at /landing outside _authenticated and reads no Supabase data; product captures and demo contact come from src/lib/landing-config.ts so nothing is simulated when they are empty.
+- The public landing lives at /landing outside _authenticated and reads no Supabase data; captures, demo contact and academic plan data come from src/lib/landing-config.ts so missing assets are not simulated and commercial limits never affect runtime permissions or quotas.

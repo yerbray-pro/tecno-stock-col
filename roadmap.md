@@ -1,5 +1,12 @@
 # TecnoStock: entrega y seguridad
 
+## Finalización de landing comercial en el borrador
+- [x] Actualizar planes académicos y límites sin modificar las funcionalidades privadas.
+- [x] Conectar demostración/contacto a WhatsApp confirmado (+57 3177984582).
+- [x] Preparar tres espacios para capturas reales sin interfaces simuladas.
+- [ ] Incorporar capturas reales. Bloqueado: capturas pendientes del usuario.
+- [x] Comprobar acceso público, enlaces, temas y computador/celular (1280/390 px); 145 pruebas pasan y compilación automática correcta, sin SQL ni publicación.
+
 ## Solicitud del 11 de noviembre: proveedores y recepciones
 - [ ] Separar administración /proveedores y recepción /recepciones para ambos roles, con datos reales compartidos.
 - [ ] Preparar SQL manual de roles, consulta limitada, precios de catálogo y recepción atómica/idempotente; no ejecutarlo.

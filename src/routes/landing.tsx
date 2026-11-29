@@ -2,14 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import {
   AlertTriangle, ArrowRight, BarChart3, Boxes, Brain, ClipboardList, ImageOff, LayoutDashboard,
-  Mail, MessageCircle, PackageCheck, ShieldCheck, Truck, Users, ArrowLeftRight, Check, Info,
+  Mail, MessageCircle, PackageCheck, Truck, Users, ArrowLeftRight, Check, Info,
 } from "lucide-react";
 import { BotonTema } from "@/components/BotonTema";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CAPTURAS_PRODUCTO, CONTACTO_DEMO } from "@/lib/landing-config";
+import { Button } from "@/components/ui/button";
+import { CAPTURAS_PRODUCTO, CONTACTO_DEMO, COSTOS_ACADEMICOS, MENSAJE_DEMO, PLANES_ACADEMICOS, enlaceWhatsApp, pesosColombianos } from "@/lib/landing-config";
 
 const URL = "https://tecno-stock-col.lovable.app/landing";
-const TITULO = "TecnoStock — Inventario sin faltantes para tiendas de tecnología";
+const TITULO = "TecnoStock — Inventario para tiendas de tecnología en Colombia";
 const DESC = "Controla productos, entradas, salidas y reposición de tu tienda de tecnología en Colombia. Solicita una demostración de TecnoStock.";
 
 export const Route = createFileRoute("/landing")({
@@ -56,18 +57,19 @@ const CARACTERISTICAS = [
 
 const PREGUNTAS = [
   { p: "¿Necesito instalar algo?", r: "No. TecnoStock funciona en el navegador del computador o del celular. La implementación incluye la configuración inicial de tu cuenta y la carga de tu catálogo." },
-  { p: "¿Cuántos usuarios puedo tener?", r: "El administrador crea las cuentas de su equipo y les asigna el rol de trabajador. Los trabajadores consultan el inventario y registran entradas, salidas y recepciones; no pueden crear cuentas ni cambiar roles." },
+  { p: "¿Cuántos usuarios puedo tener?", r: "La propuesta académica contempla hasta 3 usuarios en Básico y hasta 5 en Pro. Estos límites comerciales aún no están implementados. En el MVP, solo el administrador crea las cuentas de su equipo." },
   { p: "¿Qué tan seguros están mis datos?", r: "Cada acceso requiere iniciar sesión con correo y contraseña. Los permisos se comprueban en el servidor, el stock solo cambia mediante movimientos registrados y el historial no se puede borrar ni editar." },
-  { p: "¿Cómo se cuentan los movimientos?", r: "Cada entrada o salida de mercancía es un movimiento. La mensualidad incluye 1.000 al mes; después se cobran bloques de 500 movimientos adicionales." },
+  { p: "¿Cómo se cuentan los movimientos?", r: "Cada entrada o salida de mercancía es un movimiento. Ambos planes propuestos incluyen hasta 1.000 mensuales y contemplan $15.000 COP por cada bloque de hasta 500 adicionales. El conteo comercial por empresa y los cobros aún no están implementados." },
+  { p: "¿Qué incluye la inteligencia artificial?", r: "El MVP tiene un asistente IA para el administrador. La propuesta del plan Pro contempla un asistente con Gemini y hasta 100 consultas mensuales; este límite comercial por empresa es futuro, no una cuota activa de este plan." },
   { p: "¿Puedo manejar varias tiendas o empresas?", r: "Todavía no. El modelo multiempresa es una funcionalidad proyectada; hoy cada instalación atiende a una tienda." },
-  { p: "¿El cobro es automático?", r: "Aún no. Los cobros automáticos son una funcionalidad proyectada; por ahora la facturación del servicio se acuerda directamente." },
+  { p: "¿Estos planes ya se pueden contratar?", r: "Los precios y límites son una propuesta comercial académica del proyecto universitario. No son suscripciones activas. El modelo multiempresa, los límites comerciales por empresa y los cobros automáticos requieren implementación y pruebas." },
 ];
 
 function Landing() {
   return (
     <div className="landing min-h-screen bg-canvas text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#inicio" className="flex items-center gap-2 font-display text-lg font-semibold">
             <span className="grid size-8 place-items-center rounded-lg bg-brand text-primary-foreground"><Boxes className="size-4" /></span>
             TecnoStock
@@ -77,10 +79,10 @@ function Landing() {
             <a href="#precios" className="hover:text-ink">Precios</a>
             <a href="#preguntas" className="hover:text-ink">Preguntas</a>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
             <BotonTema />
-            <Link to="/auth" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-ink-soft hover:text-ink sm:inline-flex">Ingresar</Link>
-            <a href="#contacto" className="rounded-lg bg-brand px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 sm:px-4">Demostración</a>
+            <Button asChild variant="ghost" className="px-2 sm:px-3"><Link to="/auth">Ingresar</Link></Button>
+            <BotonDemo className="px-2 sm:px-4">Demostración</BotonDemo>
           </div>
         </nav>
       </header>
@@ -88,24 +90,19 @@ function Landing() {
       <main>
         {/* 1. Portada */}
         <section id="inicio" className="relative overflow-hidden">
-          <div aria-hidden className="landing-glow pointer-events-none absolute inset-0" />
-          <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:pb-28">
+          <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:pb-20">
             <p className="landing-reveal inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs font-medium text-ink-soft">
               <span className="size-1.5 rounded-full bg-teal" /> Para tiendas de tecnología en Colombia
             </p>
-            <h1 className="landing-reveal mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Que ningún cliente se vaya porque <span className="text-brand">se te agotó</span> el producto.
+            <h1 className="landing-reveal mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+              TecnoStock<br /><span className="text-brand">Tu inventario, bajo control.</span>
             </h1>
             <p className="landing-reveal mt-6 max-w-2xl text-lg text-ink-soft">
               TecnoStock controla tus existencias, registra cada entrada y salida y te avisa cuándo reponer, antes de que el faltante llegue al mostrador.
             </p>
             <div className="landing-reveal mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#contacto" className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-medium text-primary-foreground shadow-sm hover:opacity-90">
-                Solicitar una demostración <ArrowRight className="size-4" />
-              </a>
-              <a href="#caracteristicas" className="inline-flex items-center justify-center rounded-lg border border-line bg-panel px-6 py-3 font-medium hover:border-brand/40">
-                Ver características
-              </a>
+              <BotonDemo className="h-12 px-6">Solicitar demostración <ArrowRight className="size-4" /></BotonDemo>
+              <Button asChild variant="outline" className="h-12 px-6"><a href="#caracteristicas">Ver características</a></Button>
             </div>
           </div>
         </section>
@@ -155,34 +152,37 @@ function Landing() {
 
         {/* 5. Vista del producto */}
         <Seccion id="producto" etiqueta="Vista del producto" titulo="Así se ve TecnoStock" fondo>
-          {CAPTURAS_PRODUCTO.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-5 lg:grid-cols-3">
               {CAPTURAS_PRODUCTO.map((c) => (
-                <figure key={c.src} className="overflow-hidden rounded-xl border border-line bg-panel">
-                  <img src={c.src} alt={c.alt} loading="lazy" className="w-full" />
-                  <figcaption className="p-4 text-sm font-medium">{c.titulo}</figcaption>
+                <figure key={c.id} className="landing-card min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
+                  <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line bg-canvas p-2">
+                    {c.src ? <img src={c.src} alt={c.alt} loading="lazy" className="h-full w-full object-contain" /> : (
+                      <div className="flex flex-col items-center gap-3 px-4 text-center text-ink-faint">
+                        <ImageOff className="size-7" aria-hidden="true" />
+                        <span className="text-sm">Captura real pendiente</span>
+                      </div>
+                    )}
+                  </div>
+                  <figcaption className="p-5"><h3 className="font-display font-semibold">{c.titulo}</h3><p className="mt-1 text-sm text-ink-soft">{c.descripcion}</p></figcaption>
                 </figure>
               ))}
             </div>
-          ) : (
-            <div className="flex flex-col items-center rounded-xl border border-dashed border-line bg-panel p-10 text-center">
-              <ImageOff className="size-8 text-ink-faint" />
-              <p className="mt-4 font-medium">Capturas reales en preparación</p>
-              <p className="mt-2 max-w-md text-sm text-ink-soft">Pronto verás aquí pantallas reales del Dashboard, Inventario y Movimientos. Mientras tanto, pide una demostración en vivo.</p>
-            </div>
-          )}
+            {CAPTURAS_PRODUCTO.some((c) => !c.src) && <p className="mt-5 text-sm text-ink-soft">Las capturas reales están pendientes. Puedes conocer el MVP en una demostración.</p>}
         </Seccion>
 
         {/* 6. Precios */}
-        <Seccion id="precios" etiqueta="Precios propuestos" titulo="Un precio claro, sin sorpresas">
-          <div className="grid gap-4 md:grid-cols-3">
-            <Precio titulo="Implementación" valor="$200.000" nota="Pago único" detalle="Configuración de la cuenta, carga del catálogo y acompañamiento inicial." />
-            <Precio titulo="Mensualidad" valor="$89.000" nota="al mes" detalle="Todas las características e incluye 1.000 movimientos al mes." destacado />
-            <Precio titulo="Movimientos adicionales" valor="$15.000" nota="por bloque de 500" detalle="Solo si superas los 1.000 movimientos incluidos en el mes." />
+        <Seccion id="precios" etiqueta="Modelo de negocio académico" titulo="Dos planes para acompañar tu tienda">
+          <p className="mb-8 max-w-3xl text-ink-soft">Propuesta comercial académica. Estos planes, precios y límites no son suscripciones ni cobros implementados en el MVP.</p>
+          <div className="grid gap-6 md:grid-cols-2">
+            {PLANES_ACADEMICOS.map((plan) => <Precio key={plan.id} plan={plan} />)}
+          </div>
+          <div className="mt-8 grid gap-6 border-y border-line py-6 md:grid-cols-2">
+            <div><h3 className="font-semibold">Implementación inicial · {pesosColombianos(COSTOS_ACADEMICOS.implementacion)}</h3><p className="mt-2 text-sm text-ink-soft">Pago único por empresa para configuración, carga inicial y capacitación.</p></div>
+            <div><h3 className="font-semibold">Uso adicional · {pesosColombianos(COSTOS_ACADEMICOS.bloqueAdicional)}</h3><p className="mt-2 text-sm text-ink-soft">Por cada bloque de hasta {COSTOS_ACADEMICOS.movimientosPorBloque} movimientos adicionales después de los 1.000 incluidos.</p></div>
           </div>
           <p className="mt-6 flex items-start gap-2 text-sm text-ink-soft">
             <Info className="mt-0.5 size-4 shrink-0" />
-            Valores en pesos colombianos (COP). El modelo multiempresa y los cobros automáticos son funcionalidades proyectadas, no disponibles actualmente.
+            El MVP actual incluye autenticación, inventario, movimientos, proveedores, análisis y asistente IA. El funcionamiento multiempresa, los límites comerciales por empresa y los cobros automáticos son futuros: requieren implementación y pruebas.
           </p>
         </Seccion>
 
@@ -219,29 +219,38 @@ function Seccion({ id, etiqueta, titulo, fondo, children }: { id: string; etique
     <section id={id} className={`scroll-mt-16 py-16 sm:py-24 ${fondo ? "bg-panel/60 border-y border-line" : ""}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal">{etiqueta}</p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">{titulo}</h2>
+        <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold sm:text-4xl">{titulo}</h2>
         <div className="mt-10">{children}</div>
       </div>
     </section>
   );
 }
 
-function Precio({ titulo, valor, nota, detalle, destacado }: { titulo: string; valor: string; nota: string; detalle: string; destacado?: boolean }) {
+function Precio({ plan }: { plan: (typeof PLANES_ACADEMICOS)[number] }) {
   return (
-    <article className={`rounded-xl border bg-panel p-6 ${destacado ? "border-brand ring-3 ring-brand/15" : "border-line"}`}>
-      <h3 className="font-display font-semibold">{titulo}</h3>
-      <p className="mt-4 font-display text-4xl font-semibold tracking-tight">{valor} <span className="text-sm font-normal text-ink-soft">COP</span></p>
-      <p className="text-sm text-ink-soft">{nota}</p>
-      <p className="mt-4 text-sm text-ink-soft">{detalle}</p>
+    <article className={`flex min-w-0 flex-col rounded-lg border bg-panel p-6 sm:p-8 ${plan.id === "pro" ? "border-brand ring-3 ring-brand/15" : "border-line"}`}>
+      <h3 className="font-display text-xl font-semibold">{plan.nombre}</h3>
+      <p className="mt-4 font-display text-3xl font-semibold">{pesosColombianos(plan.mensualidad)}</p>
+      <p className="mt-1 text-sm text-ink-soft">mensuales</p>
+      <ul className="my-6 flex-1 space-y-3 text-sm">
+        {[...plan.prestaciones, `Hasta ${plan.usuarios} usuarios`, ...(plan.consultasIaMensuales ? [`Hasta ${plan.consultasIaMensuales} consultas de IA mensuales`] : []), `Hasta ${plan.movimientosMensuales.toLocaleString("es-CO")} movimientos mensuales`].map((beneficio) => <li key={beneficio} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-teal" /><span>{beneficio}</span></li>)}
+      </ul>
+      <BotonDemo className="w-full">Solicitar demostración <ArrowRight /></BotonDemo>
     </article>
   );
+}
+
+function BotonDemo({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const href = enlaceWhatsApp(CONTACTO_DEMO.whatsapp);
+  return <Button asChild className={`bg-brand text-primary-foreground hover:bg-brand/90 ${className}`}><a href={href ?? "#contacto"} {...(href ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a></Button>;
 }
 
 function Contacto() {
   const { correo, whatsapp } = CONTACTO_DEMO;
   const asunto = encodeURIComponent("Solicitud de demostración de TecnoStock");
-  const mensaje = encodeURIComponent("Hola, quiero agendar una demostración de TecnoStock para mi tienda.");
-  if (!correo && !whatsapp) {
+  const mensaje = encodeURIComponent(MENSAJE_DEMO);
+  const href = enlaceWhatsApp(whatsapp);
+  if (!correo && !href) {
     return (
       <div className="rounded-xl border border-dashed border-amber/50 bg-panel p-8">
         <p className="flex items-center gap-2 font-medium"><Info className="size-4 text-amber" /> Canal de contacto pendiente de configurar</p>
@@ -252,16 +261,14 @@ function Contacto() {
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       {correo && (
-        <a href={`mailto:${correo}?subject=${asunto}&body=${mensaje}`} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 font-medium text-primary-foreground hover:opacity-90">
+        <Button asChild className="h-12"><a href={`mailto:${correo}?subject=${asunto}&body=${mensaje}`}>
           <Mail className="size-4" /> Escribir a {correo}
-        </a>
+        </a></Button>
       )}
-      {whatsapp && (
-        <a href={`https://wa.me/${whatsapp}?text=${mensaje}`} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal px-6 py-3 font-medium text-primary-foreground hover:opacity-90">
-          <MessageCircle className="size-4" /> Escribir por WhatsApp
-        </a>
+      {href && (
+        <BotonDemo className="h-12 px-6"><MessageCircle className="size-4" /> Contactar por WhatsApp</BotonDemo>
       )}
-      <p className="flex items-center gap-2 text-sm text-ink-soft sm:ml-2"><ShieldCheck className="size-4" /> Te respondemos para agendar la llamada.</p>
+      <p className="max-w-lg text-sm text-ink-soft sm:ml-2">Se abrirá WhatsApp con el mensaje preparado. Tú decides cuándo enviarlo; esta página no envía solicitudes automáticamente.</p>
     </div>
   );
 }
