@@ -1,7 +1,7 @@
 import dashboardClaro from "@/assets/dashboard-claro.png.asset.json";
 import inventarioClaro from "@/assets/inventario-claro.png.asset.json";
 import inventarioOscuro from "@/assets/inventario-oscuro.png.asset.json";
-import movimientosOscuro from "@/assets/movimientos-oscuro.png.asset.json";
+import asistenteIaOscuro from "@/assets/asistente-ia-oscuro.png.asset.json";
 
 /**
  * Configuración comercial de la landing. Deja vacíos los datos que aún no existen:
@@ -55,8 +55,14 @@ export const CAPTURAS_PRODUCTO: {
     descripcion: "Catálogo con categoría, marca, modelo, precio de compra y stock mínimo.",
   },
   {
-    id: "movimientos", src: movimientosOscuro.url, titulo: "Movimientos",
-    alt: "Captura real de Movimientos de TecnoStock",
+    // Pendiente: adjuntar una captura real de la pantalla Movimientos.
+    id: "movimientos", src: "", titulo: "Movimientos",
+    alt: "Captura real de Movimientos de TecnoStock con entradas, salidas e historial",
     descripcion: "Entradas, salidas e historial con su responsable y motivo.",
+  },
+  {
+    id: "asistente-ia", src: asistenteIaOscuro.url, titulo: "Asistente inteligente con IA",
+    alt: "Captura real del asistente TecnoStock IA con preguntas sugeridas",
+    descripcion: "Consulta existencias, productos por reponer, promociones y movimientos mediante preguntas en lenguaje natural, utilizando datos reales de TecnoStock.",
   },
 ];

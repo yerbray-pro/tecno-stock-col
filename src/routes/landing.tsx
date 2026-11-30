@@ -152,7 +152,7 @@ function Landing() {
 
         {/* 5. Vista del producto */}
         <Seccion id="producto" etiqueta="Vista del producto" titulo="Así se ve TecnoStock" fondo>
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2">
               {CAPTURAS_PRODUCTO.map((c) => (
                 <figure key={c.id} className="landing-card min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
                   <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line bg-canvas p-2">
@@ -170,7 +170,7 @@ function Landing() {
                 </figure>
               ))}
             </div>
-            {CAPTURAS_PRODUCTO.some((c) => !c.src) && <p className="mt-5 text-sm text-ink-soft">Las capturas reales están pendientes. Puedes conocer el MVP en una demostración.</p>}
+            {CAPTURAS_PRODUCTO.some((c) => !c.src) && <p className="mt-5 text-sm text-ink-soft">La captura real de Movimientos está pendiente. Puedes conocer el MVP en una demostración.</p>}
         </Seccion>
 
         {/* 6. Precios */}
