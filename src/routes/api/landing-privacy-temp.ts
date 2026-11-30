@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { inflateSync, deflateSync } from "node:zlib";
 
 const originals = [
-  "dashboard-claro.png", "inventario-claro.png", "inventario-oscuro.png", "asistente-ia-oscuro.png"
+  "/__l5e/assets-v1/44156735-552d-4d94-a2be-075f2a8b0aa2/dashboard-claro.png",
+  "/__l5e/assets-v1/cf1716fa-b756-4125-b192-143604b3138e/inventario-claro.png",
+  "/__l5e/assets-v1/b5d76eae-d616-488d-846d-7569e91bce13/inventario-oscuro.png",
+  "/__l5e/assets-v1/d1e62486-e90c-47b7-945f-c3709168ea77/movimientos-oscuro.png",
 ] as const;
 const names = [
   [[2140,0,2430,125],[0,1260,380,1398]],
@@ -52,7 +55,7 @@ export const Route=createFileRoute("/api/landing-privacy-temp")({
   const url=new URL(request.url);const id=Number(url.searchParams.get("id"));const part=Number(url.searchParams.get("part")||"0");
   if(!Number.isInteger(id)||id<0||id>3||!Number.isInteger(part)||part<0)return Response.json({ok:false},{status:400});
   try{
-   const base="https://tecno-stock-b97zgemob-yer4.vercel.app/capturas/";
+   const base="https://tecno-stock-col.lovable.app";
    const r=await fetch(base+originals[id],{signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error("Imagen no disponible "+r.status);
    const b=redactPNG(Buffer.from(await r.arrayBuffer()),names[id]);
