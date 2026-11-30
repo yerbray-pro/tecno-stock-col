@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import { CAPTURAS_PRODUCTO, CONTACTO_DEMO, COSTOS_ACADEMICOS, MENSAJE_DEMO, PLANES_ACADEMICOS, enlaceWhatsApp, pesosColombianos } from "@/lib/landing-config";
 
-const URL = "https://tecno-stock-col.lovable.app/landing";
+const URL = "https://tecno-stock-col.vercel.app/landing";
 const TITULO = "TecnoStock — Inventario para tiendas de tecnología en Colombia";
 const DESC = "Controla productos, entradas, salidas y reposición de tu tienda de tecnología en Colombia. Solicita una demostración de TecnoStock.";
 
