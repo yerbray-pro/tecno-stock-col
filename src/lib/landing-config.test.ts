@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COSTOS_ACADEMICOS, PLANES_ACADEMICOS, enlaceWhatsApp } from "./landing-config";
+import { CAPTURAS_PRODUCTO, COSTOS_ACADEMICOS, PLANES_ACADEMICOS, enlaceWhatsApp } from "./landing-config";
 
 describe("propuesta comercial académica de la landing", () => {
   const basico = PLANES_ACADEMICOS.find((p) => p.id === "basico");
@@ -25,4 +25,20 @@ describe("contacto de demostración", () => {
   });
   it("no inventa un contacto si falta el número", () => expect(enlaceWhatsApp("")).toBeNull());
   it("no utiliza un número colombiano incompleto", () => expect(enlaceWhatsApp("57317")).toBeNull());
+});
+
+describe("capturas reales del producto", () => {
+  it("muestra las tres pantallas del MVP", () =>
+    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos"]));
+  it("todas las capturas apuntan a una imagen real del CDN", () => {
+    for (const c of CAPTURAS_PRODUCTO) {
+      expect(c.src).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/[a-z0-9-]+\.png$/);
+      expect(c.alt).toContain("Captura real");
+    }
+  });
+  it("Inventario tiene versión clara y oscura", () => {
+    const inventario = CAPTURAS_PRODUCTO.find((c) => c.id === "inventario");
+    expect(inventario?.srcOscuro).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/inventario-oscuro\.png$/);
+    expect(inventario?.srcOscuro).not.toBe(inventario?.src);
+  });
 });

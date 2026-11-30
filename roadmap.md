@@ -4,8 +4,8 @@
 - [x] Actualizar planes académicos y límites sin modificar las funcionalidades privadas.
 - [x] Conectar demostración/contacto a WhatsApp confirmado (+57 3177984582).
 - [x] Preparar tres espacios para capturas reales sin interfaces simuladas.
-- [ ] Incorporar capturas reales. Bloqueado: capturas pendientes del usuario.
-- [x] Comprobar acceso público, enlaces, temas y computador/celular (1280/390 px); 145 pruebas pasan y compilación automática correcta, sin SQL ni publicación.
+- [x] Incorporar las cuatro capturas reales adjuntadas (Dashboard claro, Inventario claro/oscuro, Movimientos oscuro) como recursos del CDN y mostrarlas en la vista del producto.
+- [x] Comprobar acceso público, enlaces, temas y computador/celular (1280/390 px); 148 pruebas pasan, compilación correcta y las tres capturas cargan en claro, oscuro y móvil sin errores de consola, sin SQL ni publicación.
 
 ## Solicitud del 11 de noviembre: proveedores y recepciones
 - [ ] Separar administración /proveedores y recepción /recepciones para ambos roles, con datos reales compartidos.

@@ -156,7 +156,10 @@ function Landing() {
               {CAPTURAS_PRODUCTO.map((c) => (
                 <figure key={c.id} className="landing-card min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
                   <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line bg-canvas p-2">
-                    {c.src ? <img src={c.src} alt={c.alt} loading="lazy" className="h-full w-full object-contain" /> : (
+                    {c.src ? <>
+                      <img src={c.src} alt={c.alt} loading="lazy" className={`h-full w-full object-contain ${c.srcOscuro ? "dark:hidden" : ""}`} />
+                      {c.srcOscuro && <img src={c.srcOscuro} alt={`${c.alt} en modo oscuro`} loading="lazy" className="hidden h-full w-full object-contain dark:block" />}
+                    </> : (
                       <div className="flex flex-col items-center gap-3 px-4 text-center text-ink-faint">
                         <ImageOff className="size-7" aria-hidden="true" />
                         <span className="text-sm">Captura real pendiente</span>

@@ -1,3 +1,8 @@
+import dashboardClaro from "@/assets/dashboard-claro.png.asset.json";
+import inventarioClaro from "@/assets/inventario-claro.png.asset.json";
+import inventarioOscuro from "@/assets/inventario-oscuro.png.asset.json";
+import movimientosOscuro from "@/assets/movimientos-oscuro.png.asset.json";
+
 /**
  * Configuración comercial de la landing. Deja vacíos los datos que aún no existen:
  * la landing muestra qué falta en lugar de simular contactos o capturas.
@@ -36,8 +41,22 @@ export const COSTOS_ACADEMICOS = { implementacion: 200000, bloqueAdicional: 1500
 export const pesosColombianos = (valor: number) => `$${valor.toLocaleString("es-CO")} COP`;
 
 /** Solo capturas reales adjuntadas; src vacío conserva el espacio sin simular datos. */
-export const CAPTURAS_PRODUCTO: { id: string; src: string; alt: string; titulo: string; descripcion: string }[] = [
-  { id: "dashboard", src: "", titulo: "Dashboard", alt: "Captura real del Dashboard de TecnoStock", descripcion: "Indicadores y alertas del inventario." },
-  { id: "inventario", src: "", titulo: "Inventario", alt: "Captura real del Inventario de TecnoStock", descripcion: "Registro y control de productos." },
-  { id: "movimientos", src: "", titulo: "Movimientos", alt: "Captura real de Movimientos de TecnoStock", descripcion: "Entradas, salidas e historial." },
+export const CAPTURAS_PRODUCTO: {
+  id: string; src: string; srcOscuro?: string; alt: string; titulo: string; descripcion: string;
+}[] = [
+  {
+    id: "dashboard", src: dashboardClaro.url, titulo: "Dashboard",
+    alt: "Captura real del Dashboard de TecnoStock",
+    descripcion: "Productos, valor del inventario, alertas de stock bajo y actividad reciente.",
+  },
+  {
+    id: "inventario", src: inventarioClaro.url, srcOscuro: inventarioOscuro.url, titulo: "Inventario",
+    alt: "Captura real del Inventario de TecnoStock",
+    descripcion: "Catálogo con categoría, marca, modelo, precio de compra y stock mínimo.",
+  },
+  {
+    id: "movimientos", src: movimientosOscuro.url, titulo: "Movimientos",
+    alt: "Captura real de Movimientos de TecnoStock",
+    descripcion: "Entradas, salidas e historial con su responsable y motivo.",
+  },
 ];
