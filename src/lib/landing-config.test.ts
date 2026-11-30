@@ -32,7 +32,7 @@ describe("capturas reales del producto", () => {
     expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia"]));
   it("las capturas disponibles tienen una URL válida", () => {
     for (const c of CAPTURAS_PRODUCTO.filter((captura) => captura.src)) {
-      expect(c.src).toMatch(/^(\/__l5e\/assets-v1\/[0-9a-f-]+\/[a-z0-9-]+\.png|\/movimientos-real\.svg)$/);
+      expect(c.src).toMatch(/^(\/capturas\/[a-z-]+\.png|\/movimientos-real\.svg)$/);
       expect(c.alt).toContain("Captura real");
     }
   });
@@ -40,13 +40,13 @@ describe("capturas reales del producto", () => {
     const movimientos = CAPTURAS_PRODUCTO.find((c) => c.id === "movimientos");
     const ia = CAPTURAS_PRODUCTO.find((c) => c.id === "asistente-ia");
     expect(movimientos?.src).toBe("/movimientos-real.svg");
-    expect(ia?.src).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/movimientos-oscuro\.png$/);
+    expect(ia?.src).toBe("/capturas/asistente-ia-oscuro.png");
     expect(ia?.titulo).toContain("IA");
     expect(ia?.alt).toContain("asistente");
   });
   it("Inventario tiene versión clara y oscura", () => {
     const inventario = CAPTURAS_PRODUCTO.find((c) => c.id === "inventario");
-    expect(inventario?.srcOscuro).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/inventario-oscuro\.png$/);
+    expect(inventario?.srcOscuro).toBe("/capturas/inventario-oscuro.png");
     expect(inventario?.srcOscuro).not.toBe(inventario?.src);
   });
 });
