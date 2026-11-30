@@ -28,8 +28,8 @@ describe("contacto de demostración", () => {
 });
 
 describe("capturas reales del producto", () => {
-  it("presenta Dashboard, Inventario, Movimientos y Asistente IA por separado", () =>
-    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia"]));
+  it("presenta cinco pantallas reales con Análisis separado", () =>
+    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia", "analisis"]));
   it("las capturas disponibles tienen una URL válida", () => {
     for (const c of CAPTURAS_PRODUCTO.filter((captura) => captura.src)) {
       expect(c.src).toMatch(/^(\/capturas\/[a-z-]+\.(png|webp))$/);
@@ -44,9 +44,12 @@ describe("capturas reales del producto", () => {
     expect(ia?.titulo).toContain("IA");
     expect(ia?.alt).toContain("asistente");
   });
-  it("Inventario tiene versión clara y oscura", () => {
+  it("Inventario muestra su propia pantalla en ambos temas y Análisis va separado", () => {
     const inventario = CAPTURAS_PRODUCTO.find((c) => c.id === "inventario");
-    expect(inventario?.srcOscuro).toBe("/capturas/inventario-oscuro.png");
-    expect(inventario?.srcOscuro).not.toBe(inventario?.src);
+    const analisis = CAPTURAS_PRODUCTO.find((c) => c.id === "analisis");
+    expect(inventario?.src).toBe("/capturas/inventario-claro.png");
+    expect(inventario?.srcOscuro).toBeUndefined();
+    expect(analisis?.src).toBe("/capturas/inventario-oscuro.png");
+    expect(analisis?.titulo).toContain("Análisis");
   });
 });

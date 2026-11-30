@@ -67,15 +67,16 @@ const PREGUNTAS = [
 
 function Landing() {
   return (
-    <div className="landing min-h-screen bg-canvas text-ink">
+    <div className="landing min-h-screen overflow-x-clip bg-canvas text-ink">
       <header className="sticky top-0 z-30 border-b border-line bg-canvas/85 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a href="#inicio" className="flex items-center gap-2 font-display text-lg font-semibold">
             <span className="grid size-8 place-items-center rounded-lg bg-brand text-primary-foreground"><Boxes className="size-4" /></span>
             TecnoStock
           </a>
-          <div className="hidden items-center gap-6 text-sm text-ink-soft md:flex">
+          <div className="hidden items-center gap-4 text-sm text-ink-soft lg:flex">
             <a href="#caracteristicas" className="hover:text-ink">Características</a>
+            <a href="#producto" className="hover:text-ink">Producto</a>
             <a href="#precios" className="hover:text-ink">Precios</a>
             <a href="#preguntas" className="hover:text-ink">Preguntas</a>
           </div>
@@ -83,6 +84,15 @@ function Landing() {
             <BotonTema />
             <Button asChild variant="ghost" className="px-2 sm:px-3"><Link to="/auth">Ingresar</Link></Button>
             <BotonDemo className="px-2 sm:px-4">Demostración</BotonDemo>
+          </div>
+        </nav>
+        <nav aria-label="Explorar secciones de TecnoStock" className="landing-mobile-nav border-t border-line/70 px-3 py-2 lg:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto overscroll-x-contain sm:px-3">
+            <a href="#caracteristicas">Características</a>
+            <a href="#producto">Capturas</a>
+            <a href="#precios">Precios</a>
+            <a href="#preguntas">Preguntas</a>
+            <a href="#contacto">Contacto</a>
           </div>
         </nav>
       </header>
@@ -94,7 +104,7 @@ function Landing() {
             <p className="landing-reveal inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs font-medium text-ink-soft">
               <span className="size-1.5 rounded-full bg-teal" /> Para tiendas de tecnología en Colombia
             </p>
-            <h1 className="landing-reveal mt-6 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="landing-reveal mt-6 max-w-3xl font-display text-3xl font-semibold leading-tight min-[380px]:text-4xl sm:text-5xl lg:text-6xl">
               TecnoStock<br /><span className="text-brand">Tu inventario, bajo control.</span>
             </h1>
             <p className="landing-reveal mt-6 max-w-2xl text-lg text-ink-soft">
@@ -152,10 +162,10 @@ function Landing() {
 
         {/* 5. Vista del producto */}
         <Seccion id="producto" etiqueta="Vista del producto" titulo="Así se ve TecnoStock" fondo>
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid min-w-0 gap-4 sm:gap-5 lg:grid-cols-2">
               {CAPTURAS_PRODUCTO.map((c) => (
-                <figure key={c.id} className="landing-card landing-shot min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
-                  <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line bg-canvas p-2">
+                <figure key={c.id} className={`landing-card landing-shot min-w-0 overflow-hidden rounded-lg border border-line bg-panel ${c.id === "analisis" ? "lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-xl" : ""}`}>
+                  <div className="flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden border-b border-line bg-canvas p-1.5 sm:p-2">
                     {c.src ? <>
                       <img src={c.src} alt={c.alt} loading="lazy" className={`landing-shot-img h-full w-full object-contain ${c.srcOscuro ? "dark:hidden" : ""}`} />
                       {c.srcOscuro && <img src={c.srcOscuro} alt={`${c.alt} en modo oscuro`} loading="lazy" className="landing-shot-img hidden h-full w-full object-contain dark:block" />}
@@ -166,7 +176,7 @@ function Landing() {
                       </div>
                     )}
                   </div>
-                  <figcaption className="p-5"><h3 className="font-display font-semibold">{c.titulo}</h3><p className="mt-1 text-sm text-ink-soft">{c.descripcion}</p></figcaption>
+                  <figcaption className="p-4 sm:p-5"><h3 className="font-display font-semibold">{c.titulo}</h3><p className="mt-1 text-sm text-ink-soft">{c.descripcion}</p></figcaption>
                 </figure>
               ))}
             </div>
@@ -219,10 +229,10 @@ function Landing() {
 
 function Seccion({ id, etiqueta, titulo, fondo, children }: { id: string; etiqueta: string; titulo: string; fondo?: boolean; children: ReactNode }) {
   return (
-    <section id={id} className={`scroll-mt-16 py-16 sm:py-24 ${fondo ? "bg-panel/60 border-y border-line" : ""}`}>
+    <section id={id} className={`scroll-mt-32 py-14 sm:scroll-mt-28 sm:py-20 lg:py-24 ${fondo ? "bg-panel/60 border-y border-line" : ""}`}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="font-mono text-xs font-medium uppercase tracking-widest text-teal">{etiqueta}</p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-semibold sm:text-4xl">{titulo}</h2>
+        <h2 className="mt-3 max-w-2xl font-display text-2xl font-semibold leading-tight sm:text-3xl lg:text-4xl">{titulo}</h2>
         <div className="mt-10">{children}</div>
       </div>
     </section>
