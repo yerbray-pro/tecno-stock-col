@@ -30,7 +30,7 @@ export const Route = createFileRoute("/api/asset-export-preview")({
             return Response.json({ ok: false, status: respuesta.status, tipo, bytes: bytes.byteLength }, { headers: { "cache-control": "no-store" } });
           }
           const numeroParte = Math.max(0, Number(u.searchParams.get("part") ?? 0));
-          const tamParte = 32768;
+          const tamParte = 65536;
           const offset = numeroParte * tamParte;
           const recorte = new Uint8Array(bytes.slice(offset, offset + tamParte));
           const base64 = Buffer.from(recorte).toString("base64");
