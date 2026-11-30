@@ -315,3 +315,35 @@
     transform: none !important;
   }
 }
+
+/* Navegación por secciones táctil: móvil y tableta, sin desplazar todo el documento. */
+.landing-mobile-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: .35rem .8rem;
+  color: var(--color-ink-soft);
+  background: var(--color-panel);
+  font-size: .82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+.landing-mobile-nav a:hover, .landing-mobile-nav a:focus-visible {
+  color: var(--color-brand);
+  border-color: color-mix(in oklab, var(--brand) 38%, transparent);
+  background: color-mix(in oklab, var(--brand) 8%, var(--panel));
+}
+.landing-mobile-nav > div { scrollbar-width: none; }
+.landing-mobile-nav > div::-webkit-scrollbar { display: none; }
+.landing :is(a, button):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+@media (max-width: 379px) {
+  .landing .landing-card figcaption { padding: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-mobile-nav a { transition: none !important; }
+}
