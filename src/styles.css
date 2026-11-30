@@ -273,3 +273,45 @@
   .landing-reveal { animation: none; }
   .landing-card, .landing-card:hover { transition: none; transform: none; }
 }
+
+/* Microinteracciones de la landing: solo estilos, sin afectar las pantallas privadas. */
+@media (hover: hover) and (pointer: fine) {
+  .landing .landing-card {
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1), border-color 260ms ease, box-shadow 280ms ease;
+    will-change: transform;
+  }
+  .landing .landing-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklab, var(--brand) 48%, var(--line));
+    box-shadow: 0 14px 34px -22px color-mix(in oklab, var(--ink) 42%, transparent), 0 0 0 1px color-mix(in oklab, var(--brand) 14%, transparent);
+  }
+  .landing .landing-shot-img { transition: transform 500ms cubic-bezier(.2,.8,.2,1), filter 350ms ease; }
+  .landing .landing-shot:hover .landing-shot-img { transform: scale(1.055); filter: saturate(1.09) contrast(1.02); }
+  .landing .landing-price:hover { box-shadow: 0 18px 44px -26px color-mix(in oklab, var(--brand) 40%, transparent); }
+  .landing a[href^="#"], .landing a[href="/auth"] { transition: color 220ms ease, opacity 220ms ease, transform 220ms ease; }
+  .landing a[href^="#"]:hover { color: var(--color-brand); }
+  .landing button:not(:disabled):hover, .landing a[role="button"]:hover { transform: translateY(-2px); }
+  .landing button:not(:disabled):active, .landing a[role="button"]:active { transform: translateY(0); }
+}
+.landing .landing-shot { position: relative; }
+.landing .landing-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, color-mix(in oklab, var(--brand) 6%, transparent) 58%, transparent 78%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing .landing-shot:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .landing-card, .landing .landing-shot-img, .landing .landing-shot::after, .landing button, .landing a {
+    transition: none !important;
+    animation: none !important;
+  }
+  .landing .landing-card:hover, .landing .landing-shot:hover .landing-shot-img, .landing button:hover {
+    transform: none !important;
+  }
+}
