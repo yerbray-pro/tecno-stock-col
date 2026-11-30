@@ -58,5 +58,5 @@ export const Route=createFileRoute("/api/landing-privacy-temp")({
    const b=redactPNG(Buffer.from(await r.arrayBuffer()),names[id]);
    const length=65536;return Response.json({ok:true,id,part,totalParts:Math.ceil(b.length/length),totalBytes:b.length,base64:b.subarray(part*length,(part+1)*length).toString("base64")},{headers:{"cache-control":"no-store"}});
   }catch(e){return Response.json({ok:false,error:e instanceof Error?e.message:String(e)},{status:500,headers:{"cache-control":"no-store"}})}
- }}}}
+ }}}
 });
