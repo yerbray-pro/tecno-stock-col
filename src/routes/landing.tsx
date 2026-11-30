@@ -164,7 +164,7 @@ function Landing() {
         <Seccion id="producto" etiqueta="Vista del producto" titulo="Así se ve TecnoStock" fondo>
             <div className="grid min-w-0 gap-4 sm:gap-5 lg:grid-cols-2">
               {CAPTURAS_PRODUCTO.map((c) => (
-                <figure key={c.id} className="landing-card landing-shot min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
+                <figure key={c.id} className={`landing-card landing-shot min-w-0 overflow-hidden rounded-lg border border-line bg-panel ${c.id === "analisis" ? "lg:col-span-2 lg:mx-auto lg:w-full lg:max-w-xl" : ""}`}>
                   <div className="flex aspect-[16/10] min-w-0 items-center justify-center overflow-hidden border-b border-line bg-canvas p-1.5 sm:p-2">
                     {c.src ? <>
                       <img src={c.src} alt={c.alt} loading="lazy" className={`landing-shot-img h-full w-full object-contain ${c.srcOscuro ? "dark:hidden" : ""}`} />
