@@ -46,9 +46,14 @@ export const CAPTURAS_PRODUCTO: {
     descripcion: "Productos, valor del inventario, alertas de stock bajo y actividad reciente.",
   },
   {
-    id: "inventario", src: "/capturas/inventario-claro.png", srcOscuro: "/capturas/inventario-oscuro.png", titulo: "Inventario",
+    id: "inventario", src: "/capturas/inventario-claro.png", titulo: "Inventario",
     alt: "Captura real del Inventario de TecnoStock",
     descripcion: "Catálogo con categoría, marca, modelo, precio de compra y stock mínimo.",
+  },
+  {
+    id: "analisis", src: "/capturas/inventario-oscuro.png", titulo: "Análisis y recomendaciones",
+    alt: "Captura real de la pantalla Análisis y recomendaciones de TecnoStock",
+    descripcion: "Consulta tendencias, movimientos por mes y recomendaciones de reposición.",
   },
   {
     id: "movimientos", src: "/capturas/movimientos.webp", titulo: "Movimientos",
