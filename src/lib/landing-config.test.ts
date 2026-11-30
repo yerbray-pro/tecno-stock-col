@@ -28,13 +28,21 @@ describe("contacto de demostración", () => {
 });
 
 describe("capturas reales del producto", () => {
-  it("muestra las tres pantallas del MVP", () =>
-    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos"]));
-  it("todas las capturas apuntan a una imagen real del CDN", () => {
-    for (const c of CAPTURAS_PRODUCTO) {
+  it("presenta Dashboard, Inventario, Movimientos y Asistente IA por separado", () =>
+    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia"]));
+  it("las capturas disponibles provienen del CDN", () => {
+    for (const c of CAPTURAS_PRODUCTO.filter((captura) => captura.src)) {
       expect(c.src).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/[a-z0-9-]+\.png$/);
       expect(c.alt).toContain("Captura real");
     }
+  });
+  it("Movimientos no reutiliza la foto de IA como si fuera suya", () => {
+    const movimientos = CAPTURAS_PRODUCTO.find((c) => c.id === "movimientos");
+    const ia = CAPTURAS_PRODUCTO.find((c) => c.id === "asistente-ia");
+    expect(movimientos?.src).toBe("");
+    expect(ia?.src).toMatch(/^\/__l5e\/assets-v1\/[0-9a-f-]+\/movimientos-oscuro\.png$/);
+    expect(ia?.titulo).toContain("IA");
+    expect(ia?.alt).toContain("asistente");
   });
   it("Inventario tiene versión clara y oscura", () => {
     const inventario = CAPTURAS_PRODUCTO.find((c) => c.id === "inventario");
