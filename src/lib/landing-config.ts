@@ -14,7 +14,7 @@ export const CONTACTO_DEMO = {
   whatsapp: "573177984582",
 };
 
-export const MENSAJE_DEMO = "Hola, vi la página de TecnoStock y me gustaría solicitar una demostración para conocer cómo funciona el sistema de inventario para mi negocio.";
+export const MENSAJE_DEMO = "Hola, vi la página de TecnoStock y me gustaría solicitar una demostración del sistema de inventario para mi negocio";
 
 /** Un número ausente o inválido no produce un contacto ficticio. */
 export function enlaceWhatsApp(numero: string): string | null {

@@ -269,7 +269,7 @@ function Contacto() {
         </a></Button>
       )}
       {href && (
-        <BotonDemo className="h-12 px-6"><MessageCircle className="size-4" /> Contactar por WhatsApp</BotonDemo>
+        <BotonDemo className="h-12 px-6"><MessageCircle className="size-4" /> Contacto</BotonDemo>
       )}
       <p className="max-w-lg text-sm text-ink-soft sm:ml-2">Se abrirá WhatsApp con el mensaje preparado. Tú decides cuándo enviarlo; esta página no envía solicitudes automáticamente.</p>
     </div>

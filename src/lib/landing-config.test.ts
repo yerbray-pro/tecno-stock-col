@@ -21,7 +21,7 @@ describe("contacto de demostración", () => {
     const url = new URL(enlaceWhatsApp("+57 3177984582") ?? "https://invalid.example");
     expect(url.origin).toBe("https://wa.me");
     expect(url.pathname).toBe("/573177984582");
-    expect(url.searchParams.get("text")).toBe("Hola, vi la página de TecnoStock y me gustaría solicitar una demostración para conocer cómo funciona el sistema de inventario para mi negocio.");
+    expect(url.searchParams.get("text")).toBe("Hola, vi la página de TecnoStock y me gustaría solicitar una demostración del sistema de inventario para mi negocio");
   });
   it("no inventa un contacto si falta el número", () => expect(enlaceWhatsApp("")).toBeNull());
   it("no utiliza un número colombiano incompleto", () => expect(enlaceWhatsApp("57317")).toBeNull());
