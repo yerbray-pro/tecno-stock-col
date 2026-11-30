@@ -254,3 +254,96 @@
     transform: none !important;
   }
 }
+
+/* Landing comercial */
+.landing-glow {
+  background:
+    radial-gradient(40rem 24rem at 85% -10%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 70%),
+    radial-gradient(30rem 20rem at 0% 30%, color-mix(in oklab, var(--teal) 14%, transparent), transparent 70%);
+}
+@keyframes landing-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.landing-reveal { animation: landing-up 0.6s ease-out both; }
+.landing-reveal:nth-child(2) { animation-delay: 0.08s; }
+.landing-reveal:nth-child(3) { animation-delay: 0.16s; }
+.landing-reveal:nth-child(4) { animation-delay: 0.24s; }
+.landing-card { transition: transform 0.2s ease, border-color 0.2s ease; }
+.landing-card:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--brand) 40%, transparent); }
+.landing { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal { animation: none; }
+  .landing-card, .landing-card:hover { transition: none; transform: none; }
+}
+
+/* Microinteracciones de la landing: solo estilos, sin afectar las pantallas privadas. */
+@media (hover: hover) and (pointer: fine) {
+  .landing .landing-card {
+    transition: transform 280ms cubic-bezier(.2,.8,.2,1), border-color 260ms ease, box-shadow 280ms ease;
+    will-change: transform;
+  }
+  .landing .landing-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in oklab, var(--brand) 48%, var(--line));
+    box-shadow: 0 14px 34px -22px color-mix(in oklab, var(--ink) 42%, transparent), 0 0 0 1px color-mix(in oklab, var(--brand) 14%, transparent);
+  }
+  .landing .landing-shot-img { transition: transform 500ms cubic-bezier(.2,.8,.2,1), filter 350ms ease; }
+  .landing .landing-shot:hover .landing-shot-img { transform: scale(1.055); filter: saturate(1.09) contrast(1.02); }
+  .landing .landing-price:hover { box-shadow: 0 18px 44px -26px color-mix(in oklab, var(--brand) 40%, transparent); }
+  .landing a[href^="#"], .landing a[href="/auth"] { transition: color 220ms ease, opacity 220ms ease, transform 220ms ease; }
+  .landing a[href^="#"]:hover { color: var(--color-brand); }
+  .landing button:not(:disabled):hover, .landing a[role="button"]:hover { transform: translateY(-2px); }
+  .landing button:not(:disabled):active, .landing a[role="button"]:active { transform: translateY(0); }
+}
+.landing .landing-shot { position: relative; }
+.landing .landing-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 36%, color-mix(in oklab, var(--brand) 6%, transparent) 58%, transparent 78%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing .landing-shot:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .landing-card, .landing .landing-shot-img, .landing .landing-shot::after, .landing button, .landing a {
+    transition: none !important;
+    animation: none !important;
+  }
+  .landing .landing-card:hover, .landing .landing-shot:hover .landing-shot-img, .landing button:hover {
+    transform: none !important;
+  }
+}
+
+/* Navegación por secciones táctil: móvil y tableta, sin desplazar todo el documento. */
+.landing-mobile-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: .35rem .8rem;
+  color: var(--color-ink-soft);
+  background: var(--color-panel);
+  font-size: .82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+.landing-mobile-nav a:hover, .landing-mobile-nav a:focus-visible {
+  color: var(--color-brand);
+  border-color: color-mix(in oklab, var(--brand) 38%, transparent);
+  background: color-mix(in oklab, var(--brand) 8%, var(--panel));
+}
+.landing-mobile-nav > div { scrollbar-width: none; }
+.landing-mobile-nav > div::-webkit-scrollbar { display: none; }
+.landing :is(a, button):focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+@media (max-width: 379px) {
+  .landing .landing-card figcaption { padding: .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-mobile-nav a { transition: none !important; }
+}

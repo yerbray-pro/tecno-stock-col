@@ -1,5 +1,18 @@
 # TecnoStock: entrega y seguridad
 
+## Finalización de landing comercial en el borrador
+- [x] Verificar tarifas finales: Básico 89.000, Pro 129.000, implementación 200.000 y bloque de 500 adicionales 15.000 COP tras los 1.000 incluidos.
+- [x] Actualizar el mensaje exacto de WhatsApp compartido por demostración y Contacto, sin modificar capturas.
+- [x] Confirmar el número comercial: el propietario ratificó +57 3177984582.
+- [x] Verificar /landing sin sesión, Ingresar a /auth, mensaje exacto de WhatsApp (destino interceptado sin envío), precios y móvil sin desbordamiento; 16 pruebas pasan y compilación correcta.
+- [x] Los cuatro recursos CDN responden HTTP 200 como imágenes tanto en el borrador local como en tecno-stock-col.lovable.app; no se modificaron ni reemplazaron.
+- [ ] Revisar /landing en el proyecto integrado antes de publicar. Bloqueado: requiere aceptación manual del borrador por el propietario; no se integra ni publica automáticamente.
+- [x] Actualizar planes académicos y límites sin modificar las funcionalidades privadas.
+- [x] Conectar demostración/contacto a WhatsApp confirmado (+57 3177984582).
+- [x] Preparar tres espacios para capturas reales sin interfaces simuladas.
+- [x] Incorporar las cuatro capturas reales adjuntadas (Dashboard claro, Inventario claro/oscuro, Movimientos oscuro) como recursos del CDN y mostrarlas en la vista del producto.
+- [x] Comprobar acceso público, enlaces, temas y computador/celular (1280/390 px); 148 pruebas pasan, compilación correcta y las tres capturas cargan en claro, oscuro y móvil sin errores de consola, sin SQL ni publicación.
+
 ## Solicitud del 11 de noviembre: proveedores y recepciones
 - [ ] Separar administración /proveedores y recepción /recepciones para ambos roles, con datos reales compartidos.
 - [ ] Preparar SQL manual de roles, consulta limitada, precios de catálogo y recepción atómica/idempotente; no ejecutarlo.
