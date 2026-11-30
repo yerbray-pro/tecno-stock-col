@@ -51,11 +51,6 @@ export const CAPTURAS_PRODUCTO: {
     descripcion: "Catálogo con categoría, marca, modelo, precio de compra y stock mínimo.",
   },
   {
-    id: "analisis", src: "/capturas/inventario-oscuro.png", titulo: "Análisis y recomendaciones",
-    alt: "Captura real de la pantalla Análisis y recomendaciones de TecnoStock",
-    descripcion: "Consulta tendencias, movimientos por mes y recomendaciones de reposición.",
-  },
-  {
     id: "movimientos", src: "/capturas/movimientos.webp", titulo: "Movimientos",
     alt: "Captura real del módulo Movimientos de TecnoStock, con formulario de entradas y salidas e historial",
     descripcion: "Controla entradas y salidas de productos, registra el responsable y consulta el historial con filtros por tipo y fecha.",
@@ -64,5 +59,10 @@ export const CAPTURAS_PRODUCTO: {
     id: "asistente-ia", src: "/capturas/asistente-ia-oscuro.png", titulo: "Asistente inteligente con IA",
     alt: "Captura real del asistente TecnoStock IA con preguntas sugeridas",
     descripcion: "Consulta existencias, productos por reponer, promociones y movimientos mediante preguntas en lenguaje natural, utilizando datos reales de TecnoStock.",
+  },
+  {
+    id: "analisis", src: "/capturas/inventario-oscuro.png", titulo: "Análisis y recomendaciones",
+    alt: "Captura real de la pantalla Análisis y recomendaciones de TecnoStock",
+    descripcion: "Consulta tendencias, movimientos por mes y recomendaciones de reposición.",
   },
 ];
