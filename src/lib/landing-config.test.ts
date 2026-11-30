@@ -29,7 +29,7 @@ describe("contacto de demostración", () => {
 
 describe("capturas reales del producto", () => {
   it("presenta cinco pantallas reales con Análisis separado", () =>
-    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "analisis", "movimientos", "asistente-ia"]));
+    expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia", "analisis"]));
   it("las capturas disponibles tienen una URL válida", () => {
     for (const c of CAPTURAS_PRODUCTO.filter((captura) => captura.src)) {
       expect(c.src).toMatch(/^(\/capturas\/[a-z-]+\.(png|webp))$/);
