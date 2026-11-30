@@ -89,7 +89,7 @@ function Landing() {
 
       <main>
         {/* 1. Portada */}
-        <section id="inicio" className="relative overflow-hidden">
+        <section id="inicio" className="landing-glow relative overflow-hidden">
           <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-20 lg:pb-20">
             <p className="landing-reveal inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs font-medium text-ink-soft">
               <span className="size-1.5 rounded-full bg-teal" /> Para tiendas de tecnología en Colombia
@@ -111,7 +111,7 @@ function Landing() {
         <Seccion id="problema" etiqueta="El problema" titulo="Manejar inventario a mano cuesta ventas">
           <div className="grid gap-4 md:grid-cols-3">
             {PROBLEMAS.map(({ icono: I, titulo, texto }) => (
-              <article key={titulo} className="rounded-xl border border-line bg-panel p-6">
+              <article key={titulo} className="landing-card rounded-xl border border-line bg-panel p-6">
                 <I className="size-6 text-rose" />
                 <h3 className="mt-4 font-display text-lg font-semibold">{titulo}</h3>
                 <p className="mt-2 text-sm text-ink-soft">{texto}</p>
@@ -154,11 +154,11 @@ function Landing() {
         <Seccion id="producto" etiqueta="Vista del producto" titulo="Así se ve TecnoStock" fondo>
             <div className="grid gap-5 md:grid-cols-2">
               {CAPTURAS_PRODUCTO.map((c) => (
-                <figure key={c.id} className="landing-card min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
+                <figure key={c.id} className="landing-card landing-shot min-w-0 overflow-hidden rounded-lg border border-line bg-panel">
                   <div className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-line bg-canvas p-2">
                     {c.src ? <>
-                      <img src={c.src} alt={c.alt} loading="lazy" className={`h-full w-full object-contain ${c.srcOscuro ? "dark:hidden" : ""}`} />
-                      {c.srcOscuro && <img src={c.srcOscuro} alt={`${c.alt} en modo oscuro`} loading="lazy" className="hidden h-full w-full object-contain dark:block" />}
+                      <img src={c.src} alt={c.alt} loading="lazy" className={`landing-shot-img h-full w-full object-contain ${c.srcOscuro ? "dark:hidden" : ""}`} />
+                      {c.srcOscuro && <img src={c.srcOscuro} alt={`${c.alt} en modo oscuro`} loading="lazy" className="landing-shot-img hidden h-full w-full object-contain dark:block" />}
                     </> : (
                       <div className="flex flex-col items-center gap-3 px-4 text-center text-ink-faint">
                         <ImageOff className="size-7" aria-hidden="true" />
@@ -231,7 +231,7 @@ function Seccion({ id, etiqueta, titulo, fondo, children }: { id: string; etique
 
 function Precio({ plan }: { plan: (typeof PLANES_ACADEMICOS)[number] }) {
   return (
-    <article className={`flex min-w-0 flex-col rounded-lg border bg-panel p-6 sm:p-8 ${plan.id === "pro" ? "border-brand ring-3 ring-brand/15" : "border-line"}`}>
+    <article className={`landing-price landing-card flex min-w-0 flex-col rounded-lg border bg-panel p-6 sm:p-8 ${plan.id === "pro" ? "border-brand ring-3 ring-brand/15" : "border-line"}`}>
       <h3 className="font-display text-xl font-semibold">{plan.nombre}</h3>
       <p className="mt-4 font-display text-3xl font-semibold">{pesosColombianos(plan.mensualidad)}</p>
       <p className="mt-1 text-sm text-ink-soft">mensuales</p>
