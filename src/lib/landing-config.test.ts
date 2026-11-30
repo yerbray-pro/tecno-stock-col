@@ -32,14 +32,14 @@ describe("capturas reales del producto", () => {
     expect(CAPTURAS_PRODUCTO.map((c) => c.id)).toEqual(["dashboard", "inventario", "movimientos", "asistente-ia"]));
   it("las capturas disponibles tienen una URL válida", () => {
     for (const c of CAPTURAS_PRODUCTO.filter((captura) => captura.src)) {
-      expect(c.src).toMatch(/^(\/capturas\/[a-z-]+\.png|\/movimientos-real\.svg)$/);
+      expect(c.src).toMatch(/^(\/capturas\/[a-z-]+\.(png|webp))$/);
       expect(c.alt).toContain("Captura real");
     }
   });
   it("Movimientos no reutiliza la foto de IA como si fuera suya", () => {
     const movimientos = CAPTURAS_PRODUCTO.find((c) => c.id === "movimientos");
     const ia = CAPTURAS_PRODUCTO.find((c) => c.id === "asistente-ia");
-    expect(movimientos?.src).toBe("/movimientos-real.svg");
+    expect(movimientos?.src).toBe("/capturas/movimientos.webp");
     expect(ia?.src).toBe("/capturas/asistente-ia-oscuro.png");
     expect(ia?.titulo).toContain("IA");
     expect(ia?.alt).toContain("asistente");

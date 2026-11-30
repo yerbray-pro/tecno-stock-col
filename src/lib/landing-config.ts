@@ -51,7 +51,7 @@ export const CAPTURAS_PRODUCTO: {
     descripcion: "Catálogo con categoría, marca, modelo, precio de compra y stock mínimo.",
   },
   {
-    id: "movimientos", src: "/movimientos-real.svg", titulo: "Movimientos",
+    id: "movimientos", src: "/capturas/movimientos.webp", titulo: "Movimientos",
     alt: "Captura real del módulo Movimientos de TecnoStock, con formulario de entradas y salidas e historial",
     descripcion: "Controla entradas y salidas de productos, registra el responsable y consulta el historial con filtros por tipo y fecha.",
   },
