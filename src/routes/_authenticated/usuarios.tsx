@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/usuarios")({
   // El layout privado comprueba la sesión y proporciona context.access.
   beforeLoad: ({ context }) => {
     if (context.access?.rol !== "administrador") {
-      throw redirect({ to: "/", replace: true });
+      throw redirect({ to: "/dashboard", replace: true });
     }
   },
   head: () => ({ meta: [
