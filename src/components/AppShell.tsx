@@ -7,7 +7,7 @@ import { AsistenteRapido } from "./AsistenteRapido";
 import { CentroAlertas } from "./CentroAlertas";
 
 const NAV = [
-  { to: "/", icono: "▦", texto: "Dashboard" },
+  { to: "/dashboard", icono: "▦", texto: "Dashboard" },
   { to: "/inventario", icono: "▤", texto: "Inventario" },
   { to: "/movimientos", icono: "⇄", texto: "Movimientos" },
   { to: "/proveedores", icono: "▣", texto: "Proveedores" },
@@ -60,7 +60,7 @@ export function AppShell({
               <nav aria-label="Navegación móvil" className="flex-1 space-y-1 p-3">
                 {navegacion.map(item => (
                   <Link key={item.to} to={item.to} onClick={() => setMenuMovilAbierto(false)}
-                    activeOptions={{ exact: item.to === "/" }}
+                    activeOptions={{ exact: item.to === "/dashboard" }}
                     className="ts-nav-link flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-soft hover:bg-canvas"
                     activeProps={{ className: "bg-brand/8 font-medium text-brand" }}>
                     <span className="grid size-5 place-items-center" aria-hidden="true">{item.icono}</span>
@@ -97,7 +97,7 @@ export function AppShell({
               <Link
                 key={item.to}
                 to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
+                activeOptions={{ exact: item.to === "/dashboard" }}
                 className="ts-nav-link flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-sm text-ink-soft hover:bg-canvas"
                 activeProps={{ className: "bg-brand/8 font-medium text-brand" }}
               >
